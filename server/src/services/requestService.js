@@ -2,8 +2,8 @@ import { prisma } from "../lib/prisma.js";
 import { AppError } from "../utils/AppError.js";
 
 const requestInclude = {
-  requester: { select: { id: true, name: true, department: true, year: true } },
-  receiver: { select: { id: true, name: true, department: true, year: true } },
+  requester: { select: { id: true, name: true, department: true, year: true, avatarUrl: true } },
+  receiver: { select: { id: true, name: true, department: true, year: true, avatarUrl: true } },
   skill: true,
 };
 

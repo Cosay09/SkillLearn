@@ -8,6 +8,9 @@ export async function getPublicProfile(id, viewerId) {
     select: {
       id: true,
       name: true,
+      headline: true,
+      cover: true,
+      avatarUrl: true,
       department: true,
       year: true,
       bio: true,
@@ -17,6 +20,9 @@ export async function getPublicProfile(id, viewerId) {
         where: { type: "offer" },
         select: { id: true, level: true, skill: true },
       },
+      availabilitySlots: {
+        select: { dayOfWeek: true, startTime: true, endTime: true },
+      },
     },
   });
 
@@ -24,9 +30,9 @@ export async function getPublicProfile(id, viewerId) {
   if (!user || (!user.emailVerifiedAt && id !== viewerId)) {
     throw new AppError(404, "NOT_FOUND", "User not found.");
   }
-  const { emailVerifiedAt, ...profile } = user;
+  const { emailVerifiedAt, availabilitySlots, ...profile } = user;
 
-  const [rating, openRequests] = await Promise.all([
+  const [rating, openRequests, taught] = await Promise.all([
     prisma.review.aggregate({
       where: { revieweeId: id },
       _avg: { rating: true },
@@ -42,16 +48,25 @@ export async function getPublicProfile(id, viewerId) {
           },
           select: { skillId: true },
         }),
+    prisma.session.findMany({
+      where: { tutorId: id, status: "completed" },
+      select: { learnerId: true },
+    }),
   ]);
 
   return {
     ...profile,
+    slots: availabilitySlots,
     avgRating:
       rating._avg.rating === null
         ? null
         : Math.round(rating._avg.rating * 10) / 10,
     ratingCount: rating._count.rating,
     requestedSkillIds: openRequests.map((r) => r.skillId),
+    stats: {
+      sessionsTaught: taught.length,
+      learnersHelped: new Set(taught.map((t) => t.learnerId)).size,
+    },
   };
 }
 

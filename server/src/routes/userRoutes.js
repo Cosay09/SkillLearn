@@ -6,9 +6,23 @@ import * as c from "../controllers/userController.js";
 
 const profileSchema = z.object({
   name: z.string().trim().min(2, "Name is too short").optional(),
+  headline: z
+    .string()
+    .trim()
+    .max(80, "Headline is too long")
+    .nullable()
+    .optional(),
   department: z.string().trim().max(100).nullable().optional(),
   year: z.number().int().min(1).max(4).nullable().optional(),
   bio: z.string().trim().max(500, "Bio is too long").nullable().optional(),
+  cover: z
+    .enum(["jade", "lagoon", "marigold", "brick", "slate", "plum"])
+    .optional(),
+});
+
+// A small JPEG made by the browser, as text. Null removes the photo.
+const avatarSchema = z.object({
+  image: z.string().regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/, 'Use a JPEG image').max(60000, 'Image is too large').nullable(),
 });
 
 const addSkillSchema = z.object({
@@ -48,6 +62,7 @@ router.delete("/me/skills/:id", c.removeSkill);
 
 router.get("/me/availability", c.mySlots);
 router.put("/me/availability", validate(slotsSchema), c.saveSlots);
+router.put("/me/avatar", validate(avatarSchema), c.setAvatar);
 
 router.get("/:id", c.getProfile);
 
