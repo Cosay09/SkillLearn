@@ -22,7 +22,7 @@ app.use("/api/matches", matchRoutes);
 app.use("/api/requests", requestRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/sessions", sessionRoutes);
-app.use("/api/messages", messageRoutes);
+app.use("/api", messageRoutes);
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
