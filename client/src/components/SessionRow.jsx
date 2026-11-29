@@ -38,7 +38,7 @@ export default function SessionRow({ session, meId, busy, onAction, onReviewed }
   return (
     <li className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
       <div className="flex min-w-0 flex-1 items-center gap-4">
-        <Avatar name={other.name} />
+        <Avatar name={other.name} src={other.avatarUrl} />
         <div className="min-w-0 flex-1">
           <p>
             {teaching ? (

@@ -42,7 +42,7 @@ export default function RequestRow({ request, direction, busy, onAction }) {
     <li className="p-5 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 items-center gap-4">
-          <Avatar name={other.name} />
+          <Avatar name={other.name} src={other.avatarUrl} />
           <div className="min-w-0">
             <p>
               {incoming ? (

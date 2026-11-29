@@ -28,6 +28,7 @@ export async function findMatches(userId) {
       department: true,
       year: true,
       bio: true,
+      avatarUrl: true,
       userSkills: {
         where: { type: "offer" },
         select: { skillId: true, skill: { select: { name: true } } },
@@ -88,6 +89,7 @@ export async function findMatches(userId) {
         department: c.department,
         year: c.year,
         bio: c.bio,
+        avatarUrl: c.avatarUrl,
       },
       score: result.score,
       sharedSkills: c.userSkills

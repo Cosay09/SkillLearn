@@ -43,3 +43,10 @@ export async function saveSlots(req, res) {
   );
   res.json({ slots });
 }
+
+export async function setAvatar(req, res) {
+  const user = await userService.updateProfile(req.userId, {
+    avatarUrl: req.body.image,
+  });
+  res.json({ user });
+}

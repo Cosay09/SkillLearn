@@ -3,8 +3,8 @@ import { AppError } from "../utils/AppError.js";
 
 const sessionInclude = {
   skill: true,
-  tutor: { select: { id: true, name: true, department: true, year: true } },
-  learner: { select: { id: true, name: true, department: true, year: true } },
+  tutor: { select: { id: true, name: true, department: true, year: true, avatarUrl: true } },
+  learner: { select: { id: true, name: true, department: true, year: true, avatarUrl: true } },
   reviews: { select: { reviewerId: true } },
 };
 

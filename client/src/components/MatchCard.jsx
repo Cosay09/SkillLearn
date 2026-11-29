@@ -31,7 +31,7 @@ export default function MatchCard({ match, rank, onRequested }) {
   return (
     <li className="p-5 sm:p-6">
       <div className="flex items-start gap-4">
-        <Avatar name={user.name} />
+        <Avatar name={user.name} src={user.avatarUrl} />
         <div className="min-w-0 flex-1">
           <Link
             to={`/users/${user.id}`}
