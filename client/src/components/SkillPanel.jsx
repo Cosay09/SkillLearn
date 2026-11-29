@@ -1,7 +1,3 @@
-/*
-    Jim push korbe
-*/
-
 import { useState } from "react";
 import FormField from "./FormField";
 
@@ -106,7 +102,7 @@ export default function SkillPanel({
             list={listId}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Search, or type a new skill"
+            placeholder="Search the list of skills..."
             minLength={2}
             maxLength={50}
             required

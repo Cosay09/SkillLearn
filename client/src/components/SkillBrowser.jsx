@@ -88,9 +88,7 @@ export default function SkillBrowser({ allSkills, mySkills, onAdd }) {
       )}
 
       {shown.length === 0 ? (
-        <p className="mt-5 text-muted">
-          No skills match. Add a new one with the box above.
-        </p>
+        <p className="mt-5 text-muted">No skills match your search.</p>
       ) : (
         <ul className="mt-5 max-h-96 divide-y divide-line overflow-y-auto">
           {shown.map((skill) => (

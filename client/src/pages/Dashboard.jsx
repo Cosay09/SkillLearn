@@ -21,10 +21,44 @@ import { formatSession } from "../utils/person";
 
 const panel = "rounded-(--radius-panel) border border-line bg-surface";
 
-function greeting() {
-  const hour = new Date().getHours();
-  if (hour < 12) return "Good morning";
-  return hour < 18 ? "Good afternoon" : "Good evening";
+// Each band holds a few phrasings; NAME is replaced with the first name
+const BANDS = [
+  {
+    until: 5,
+    titles: ['Still up, NAME?', 'Burning the midnight oil, NAME?', 'Late night, NAME.'],
+    summary: 'Plan tomorrow while it is quiet.',
+  },
+  {
+    until: 8,
+    titles: ['Up early, NAME.', 'Early start, NAME?', 'Good morning, NAME'],
+    summary: 'A good hour to check what is on today.',
+  },
+  {
+    until: 12,
+    titles: ['Good morning, NAME', 'Morning, NAME', 'Hello, NAME'],
+    summary: 'Here is what is happening on SkillLearn.',
+  },
+  {
+    until: 17,
+    titles: ['Good afternoon, NAME', 'Afternoon, NAME', 'Hello, NAME'],
+    summary: 'Here is what is happening on SkillLearn.',
+  },
+  {
+    until: 21,
+    titles: ['Good evening, NAME', 'Evening, NAME', 'Welcome back, NAME'],
+    summary: 'Here is where things stand today.',
+  },
+  {
+    until: 24,
+    titles: ['Still studying, NAME?', 'Good evening, NAME', 'Winding down, NAME?'],
+    summary: 'Wrap up today and set up tomorrow.',
+  },
+];
+
+function welcome({ hour, seed }, firstName) {
+  const band = BANDS.find((b) => hour < b.until);
+  const title = band.titles[Math.floor(seed * band.titles.length)];
+  return { title: title.replace('NAME', firstName), summary: band.summary };
 }
 
 function Skeleton() {
@@ -270,10 +304,15 @@ export default function Dashboard() {
     };
   }, [user.id]);
 
-  const firstName = user.name.split(" ")[0];
+    const [moment] = useState(() => ({
+      hour: new Date().getHours(),
+      seed: Math.random(),
+    }));
+    const firstName = user.name.split(" ")[0];
+    const hello = welcome(moment, firstName);
 
   let content = <Skeleton />;
-  let summary = "Here is what is happening on SkillLearn.";
+  let summary = hello.summary;
 
   if (data) {
     const pending = data.requests.filter((r) => r.status === "pending").length;
@@ -374,7 +413,7 @@ export default function Dashboard() {
   return (
     <div>
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-        {greeting()}, {firstName}
+        {hello.title}
       </h1>
       <p className="mt-2 max-w-[60ch] text-muted">{summary}</p>
       {content}

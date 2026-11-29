@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   addMySkill,
-  createSkill,
   getMySkills,
   listSkills,
   removeMySkill,
@@ -55,16 +54,15 @@ export default function Profile() {
     setStatus("loading");
     setAttempt((n) => n + 1);
   }
-
-  // Use the skill if it exists, create it if it does not, then add it to the student
+  
+  // Skills come from the shared list only
   async function addSkill({ name, type, level }) {
-    let skill = allSkills.find(
+    const skill = allSkills.find(
       (s) => s.name.toLowerCase() === name.toLowerCase(),
     );
     if (!skill) {
-      skill = (await createSkill(name)).skill;
-      setAllSkills((current) =>
-        [...current, skill].sort((a, b) => a.name.localeCompare(b.name)),
+      throw new Error(
+        "Choose a skill from the list. Use Browse skills if you are not sure of the name.",
       );
     }
     const { skill: added } = await addMySkill({
