@@ -63,6 +63,20 @@ export async function createSession(
     return await prisma.$transaction(
       async (tx) => {
         // Two time ranges overlap when each one starts before the other ends
+        const open = await tx.session.findFirst({
+          where: {
+            matchRequestId,
+            status: "scheduled",
+            endTime: { gt: new Date() },
+            },
+          });
+        if (open) {
+          throw new AppError(
+            409,
+            "SESSION_EXISTS",
+            "This request already has an upcoming session. Cancel it or wait until it is done to book another.",
+          );
+        }
         const clash = await tx.session.findFirst({
           where: {
             status: "scheduled",
