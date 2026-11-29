@@ -82,7 +82,14 @@ export function listRequests(userId, box) {
     box === "outgoing" ? { requesterId: userId } : { receiverId: userId };
   return prisma.matchRequest.findMany({
     where,
-    include: requestInclude,
+    // `sessions` holds upcoming sessions only, so the page can hide Book session
+    include: {
+      ...requestInclude,
+      sessions: {
+        where: { status: "scheduled", endTime: { gt: new Date() } },
+        select: { id: true },
+      },
+    },
     orderBy: { createdAt: "desc" },
   });
 }
