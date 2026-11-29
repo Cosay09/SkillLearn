@@ -8,20 +8,6 @@ export function listSkills({ search, category }) {
   return prisma.skill.findMany({ where, orderBy: { name: "asc" } });
 }
 
-export async function createSkill({ name, category }) {
-  const existing = await prisma.skill.findFirst({
-    where: { name: { equals: name, mode: "insensitive" } },
-  });
-  if (existing) {
-    throw new AppError(
-      409,
-      "SKILL_EXISTS",
-      "This skill is already in the list.",
-    );
-  }
-  return prisma.skill.create({ data: { name, category } });
-}
-
 export function getMySkills(userId) {
   return prisma.userSkill.findMany({
     where: { userId },

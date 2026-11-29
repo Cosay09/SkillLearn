@@ -7,8 +7,3 @@ export async function list(req, res) {
   });
   res.json({ skills });
 }
-
-export async function create(req, res) {
-  const skill = await skillService.createSkill(req.body);
-  res.status(201).json({ skill });
-}
