@@ -7,6 +7,7 @@ import RequestForm from "../components/RequestForm";
 import SkillTag from "../components/SkillTag";
 import { useAuth } from "../context/AuthContext";
 import { describePerson } from "../utils/person";
+import ReviewList from "../components/ReviewList";
 
 const LEVEL_LABEL = {
   beginner: "Beginner",
@@ -128,6 +129,8 @@ function ProfileView({ id }) {
             ))}
           </ul>
         )}
+        
+        <ReviewList userId={profile.id} />
 
         <div className="mt-8 border-t border-line pt-6">
           {isMe ? (

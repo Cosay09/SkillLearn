@@ -1,11 +1,8 @@
-/*
-    Jim push korbe
-*/
-
 import { useState } from "react";
 import { updateProfile } from "../api/users";
 import FormField from "../components/FormField";
 import { useAuth } from "../context/AuthContext";
+import ReviewList from "../components/ReviewList";
 
 export default function Profile() {
   const { user, updateUser } = useAuth();
@@ -115,6 +112,9 @@ export default function Profile() {
           )}
         </div>
       </form>
+      <div className="max-w-xl">
+        <ReviewList userId={user.id} />
+      </div>
     </div>
   );
 }
