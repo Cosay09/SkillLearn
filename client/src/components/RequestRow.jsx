@@ -112,7 +112,14 @@ export default function RequestRow({ request, direction, busy, onAction }) {
             >
               Book session
             </button>
-            
+          )}
+          {request.status === "accepted" && (
+            <Link
+              to={`/messages/${request.id}`}
+              className="btn btn-quiet btn-sm"
+            >
+              Message
+            </Link>
           )}
         </div>
       </div>
