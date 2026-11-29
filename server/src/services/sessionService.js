@@ -5,6 +5,7 @@ const sessionInclude = {
   skill: true,
   tutor: { select: { id: true, name: true, department: true, year: true } },
   learner: { select: { id: true, name: true, department: true, year: true } },
+  reviews: { select: { reviewerId: true } },
 };
 
 export async function createSession(
