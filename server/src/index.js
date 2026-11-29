@@ -10,6 +10,7 @@ import requestRoutes from "./routes/requestRoutes.js";
 import notificationRoutes from './routes/notificationRoutes.js';
 import sessionRoutes from './routes/sessionRoutes.js';
 import messageRoutes from './routes/messageRoutes.js';
+import reviewRoutes from './routes/reviewRoutes.js';
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL }));
@@ -23,6 +24,7 @@ app.use("/api/requests", requestRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/sessions", sessionRoutes);
 app.use("/api", messageRoutes);
+app.use("/api", reviewRoutes);
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });

@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { formatSession } from "../utils/person";
 import Avatar from "./Avatar";
+import { useState } from "react";
+import ReviewForm from "./ReviewForm";
 
 const STATUS_LABEL = {
   scheduled: "Scheduled",
@@ -15,11 +17,13 @@ const STATUS_STYLE = {
 };
 
 // Renders one <li>, so it belongs inside a <ul>
-export default function SessionRow({ session, meId, busy, onAction }) {
+export default function SessionRow({ session, meId, busy, onAction, onReviewed }) {
   const teaching = session.tutorId === meId;
   const other = teaching ? session.learner : session.tutor;
   const scheduled = session.status === "scheduled";
   const ended = new Date(session.endTime) <= new Date();
+  const [reviewing, setReviewing] = useState(false);
+  const reviewed = session.reviews.some((r) => r.reviewerId === meId);
 
   const name = (
     <Link
@@ -35,7 +39,7 @@ export default function SessionRow({ session, meId, busy, onAction }) {
     <li className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
       <div className="flex min-w-0 flex-1 items-center gap-4">
         <Avatar name={other.name} />
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p>
             {teaching ? (
               <>
@@ -50,8 +54,20 @@ export default function SessionRow({ session, meId, busy, onAction }) {
           <p className="text-sm text-muted tabular-nums">
             {formatSession(session.startTime, session.endTime)}
           </p>
+          
           {session.meetingInfo && (
             <p className="text-sm text-muted">{session.meetingInfo}</p>
+          )}
+
+          {reviewing && (
+            <ReviewForm
+              sessionId={session.id}
+              onClose={() => setReviewing(false)}
+              onSaved={() => {
+                setReviewing(false);
+                onReviewed();
+              }}
+            />
           )}
         </div>
       </div>
@@ -83,6 +99,19 @@ export default function SessionRow({ session, meId, busy, onAction }) {
           >
             Cancel session
           </button>
+        )}
+
+        {session.status === "completed" && !reviewed && !reviewing && (
+          <button
+            type="button"
+            onClick={() => setReviewing(true)}
+            className="btn btn-primary btn-sm"
+          >
+            Leave a review
+          </button>
+        )}
+        {session.status === "completed" && reviewed && (
+          <span className="text-sm text-muted">You reviewed this</span>
         )}
       </div>
     </li>

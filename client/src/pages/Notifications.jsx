@@ -9,6 +9,7 @@ const TARGET = {
   request: "/requests",
   decision: "/requests",
   booking: "/sessions",
+  review: "/profile"
 };
 
 export default function Notifications() {

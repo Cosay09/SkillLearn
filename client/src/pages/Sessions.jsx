@@ -147,6 +147,7 @@ export default function Sessions() {
               meId={user.id}
               busy={busyId === session.id}
               onAction={handleAction}
+              onReviewed={() => setAttempt((n) => n + 1)}
             />
           ))}
         </ul>
