@@ -144,7 +144,7 @@ function TopMatches({ result }) {
       <ol className="mt-3 divide-y divide-line">
         {result.matches.slice(0, 3).map((m, i) => (
           <li key={m.user.id} className="flex items-center gap-4 py-3">
-            <Avatar name={m.user.name} />
+            <Avatar name={m.user.name} src={m.user.avatarUrl} />
             <div className="min-w-0 flex-1">
               <Link
                 to={`/users/${m.user.id}`}
