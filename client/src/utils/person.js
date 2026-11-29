@@ -5,6 +5,12 @@ const YEAR_LABEL = {
   4: "4th year",
 };
 
+const monthFormat = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  year: "numeric",
+});
+
+
 export function describePerson({ department, year }) {
   return [department, YEAR_LABEL[year]].filter(Boolean).join(", ");
 }
@@ -34,4 +40,8 @@ export function formatSession(start, end) {
   const from = new Date(start);
   const to = new Date(end);
   return `${dayFormat.format(from)}, ${timeFormat.format(from)} to ${timeFormat.format(to)}`;
+}
+
+export function formatMonth(value) {
+  return monthFormat.format(new Date(value));
 }

@@ -12,7 +12,6 @@ const links = [
   { to: "/requests", label: "Requests" },
   { to: "/sessions", label: "Sessions" },
   { to: "/messages", label: "Messages" },
-  { to: "/skills", label: "Skills" },
   { to: "/profile", label: "Profile" },
 ];
 
@@ -103,9 +102,10 @@ export default function Navbar() {
             )}
             <Avatar
               name={user.name}
+              src={user.avatarUrl}
               size="sm"
               label={user.name}
-              className="ml-1 hidden xl:flex"
+              className="ml-1 hidden lg:flex"
             />
             <button
               type="button"
