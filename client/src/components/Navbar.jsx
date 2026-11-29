@@ -66,7 +66,7 @@ export default function Navbar() {
         {user ? (
           <div className="flex items-center gap-2">
             {verified && (
-              <div className="hidden items-center gap-1 lg:flex">
+              <div className="hidden items-center gap-1 xl:flex">
                 {links.map((link) => (
                   <NavLink key={link.to} to={link.to} className={linkClass}>
                     {link.label}
@@ -105,7 +105,7 @@ export default function Navbar() {
               name={user.name}
               size="sm"
               label={user.name}
-              className="ml-1 hidden lg:flex"
+              className="ml-1 hidden xl:flex"
             />
             <button
               type="button"
@@ -128,7 +128,7 @@ export default function Navbar() {
       </nav>
 
       {verified && (
-        <div className="flex gap-1 overflow-x-auto border-t border-line px-3 py-2 lg:hidden">
+        <div className="flex gap-1 overflow-x-auto border-t border-line px-3 py-2 xl:hidden">
           {links.map((link) => (
             <NavLink key={link.to} to={link.to} className={linkClass}>
               {link.label}
