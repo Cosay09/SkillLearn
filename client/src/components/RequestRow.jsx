@@ -22,6 +22,7 @@ const STATUS_STYLE = {
 export default function RequestRow({ request, direction, busy, onAction }) {
   const [booking, setBooking] = useState(false);
   const [booked, setBooked] = useState(false);
+  const hasSession = booked || (request.sessions?.length ?? 0) > 0;
 
   const incoming = direction === "incoming";
   const other = incoming ? request.requester : request.receiver;
@@ -101,18 +102,22 @@ export default function RequestRow({ request, direction, busy, onAction }) {
             </button>
           )}
 
-          {request.status === "accepted" && !booking && (
+          {request.status === "accepted" && !booking && !hasSession && (
             <button
               type="button"
-              onClick={() => {
-                setBooked(false);
-                setBooking(true);
-              }}
+              onClick={() => setBooking(true)}
               className="btn btn-primary btn-sm"
             >
               Book session
             </button>
           )}
+
+          {request.status === "accepted" && hasSession && (
+            <Link to="/sessions" className="btn btn-quiet btn-sm">
+              View session
+            </Link>
+          )}
+          
           {request.status === "accepted" && (
             <Link
               to={`/messages/${request.id}`}

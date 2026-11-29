@@ -1,7 +1,3 @@
-/*
-    Jim push korbe
-*/
-
 import { useEffect, useState } from "react";
 import {
   addMySkill,
@@ -13,6 +9,7 @@ import {
 import { getAvailability } from "../api/users";
 import AvailabilityPanel from "../components/AvailabilityPanel";
 import SkillPanel from "../components/SkillPanel";
+import SkillBrowser from "../components/SkillBrowser";
 
 export default function Skills() {
   const [status, setStatus] = useState("loading"); // loading, ready or error
@@ -115,6 +112,7 @@ export default function Skills() {
               onAdd={addSkill}
               onRemove={removeSkill}
             />
+            
             <SkillPanel
               title="I want to learn"
               hint="We rank tutors for these skills."
@@ -127,6 +125,11 @@ export default function Skills() {
             />
           </div>
 
+          <SkillBrowser
+            allSkills={allSkills}
+            mySkills={mySkills}
+            onAdd={addSkill}
+          />
           <AvailabilityPanel initialSlots={slots} />
         </>
       )}
