@@ -1,7 +1,3 @@
-/*
-    Jim push korbe
-*/
-
 import SwapMark from "./SwapMark";
 
 export default function AuthShell({ panelTitle, panelText, children }) {

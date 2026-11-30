@@ -18,3 +18,11 @@ export function markAllRead(userId) {
     data: { isRead: true },
   });
 }
+
+export function markRead(userId, id) {
+  // Matching on userId means nobody can mark someone else's notification
+  return prisma.notification.updateMany({
+    where: { id, userId },
+    data: { isRead: true },
+  });
+}

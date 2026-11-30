@@ -1,7 +1,3 @@
-/*
-    Jim push korbe
-*/
-
 import { Link } from "react-router-dom";
 import MatchPreview from "../components/MatchPreview";
 

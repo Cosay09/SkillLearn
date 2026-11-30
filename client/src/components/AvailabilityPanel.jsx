@@ -1,7 +1,3 @@
-/*
-    Jim push korbe
-*/
-
 import { useState } from "react";
 import { X } from "@phosphor-icons/react";
 import { saveAvailability } from "../api/users";

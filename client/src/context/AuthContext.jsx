@@ -1,7 +1,3 @@
-/*
-    Jim push korbe
-*/
-
 import { createContext, useContext, useEffect, useState } from "react";
 import { getMe, loginUser, registerUser } from "../api/auth";
 import { setUnauthorizedHandler } from "../api/client";

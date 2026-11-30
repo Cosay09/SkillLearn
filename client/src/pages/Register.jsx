@@ -1,7 +1,3 @@
-/*
-    Jim push korbe
-*/
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthShell from "../components/AuthShell";
