@@ -7,5 +7,6 @@ router.use(requireAuth, requireVerified);
 
 router.get("/", notificationController.list);
 router.patch("/read-all", notificationController.readAll);
+router.patch("/:id/read", notificationController.readOne);
 
 export default router;

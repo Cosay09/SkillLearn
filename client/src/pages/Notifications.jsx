@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getNotifications, markAllRead } from "../api/notifications";
+import { getNotifications, markAllRead, markRead } from "../api/notifications";
 import EmptyState from "../components/EmptyState";
 import { formatDate } from "../utils/person";
 
@@ -61,6 +61,19 @@ export default function Notifications() {
     }
   }
 
+  // Opening a notification marks it read; the bell refreshes when the server has saved it
+  function handleOpen(n) {
+    if (n.isRead) return;
+    setData((d) => ({
+      unreadCount: Math.max(0, d.unreadCount - 1),
+      notifications: d.notifications.map((x) =>
+        x.id === n.id ? { ...x, isRead: true } : x,
+      ),
+    }));
+    markRead(n.id)
+      .then(() => window.dispatchEvent(new Event("notifications-changed")))
+      .catch(() => {});
+  }
   return (
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -116,7 +129,10 @@ export default function Notifications() {
             <li key={n.id}>
               <Link
                 to={TARGET[n.type] ?? "/dashboard"}
-                className="flex items-start gap-4 p-5 transition-colors duration-150 hover:bg-canvas sm:p-6"
+                onClick={() => handleOpen(n)}
+                className={`flex items-start gap-4 p-5 transition-colors duration-150 hover:bg-canvas sm:p-6 ${
+                  n.isRead ? "bg-canvas" : ""
+                }`}
               >
                 <span
                   aria-hidden="true"
