@@ -1,7 +1,3 @@
-/*
-    Jim push korbe
-*/
-
 import { useId } from "react";
 
 export default function FormField({

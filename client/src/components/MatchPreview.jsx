@@ -1,7 +1,3 @@
-/*
-    Mahadi push korbe
-*/
-
 const wanted = ["Python", "SQL", "Figma"];
 
 const matches = [
@@ -24,7 +20,7 @@ export default function MatchPreview() {
       className="rise-in rounded-(--radius-panel) border border-line bg-surface p-5 shadow-[0_24px_48px_-24px_rgba(11,93,70,0.35)] sm:p-6"
       style={{ "--i": 3 }}
     >
-      <figcaption className="text-sm text-muted">
+      <figcaption className="text-lg text-muted">
         Rafi wants to learn
       </figcaption>
 
@@ -71,10 +67,6 @@ export default function MatchPreview() {
           </li>
         ))}
       </ol>
-
-      <p className="mt-6 text-sm text-muted">
-        Sample data. Score is 50% skills, 30% rating, 20% shared free time.
-      </p>
     </figure>
   );
 }
